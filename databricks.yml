@@ -1,0 +1,16 @@
+bundle:
+  name: gemma-edge
+
+targets:
+  dev:
+    mode: development
+    workspace:
+      host: https://<your-workspace>.cloud.databricks.com
+      profile: DEFAULT
+
+resources:
+  apps:
+    gemma_edge:
+      name: gemma-edge
+      description: "Gemma 4 E4B running locally on CPU"
+      source_code_path: .

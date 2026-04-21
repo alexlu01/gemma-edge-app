@@ -1,0 +1,175 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-text-heading: #09090b;
+  --color-text-primary: #18181b;
+  --color-text-muted: #71717a;
+  --color-accent-primary: #ff3621;
+  --color-accent-secondary: #ff5f46;
+  --color-bg-primary: #ffffff;
+  --color-bg-secondary: #f9f7f4;
+  --color-bg-tertiary: #f0edea;
+  --color-border: #e0dcd8;
+}
+
+.dark {
+  --color-text-heading: #fafafa;
+  --color-text-primary: #e4e4e7;
+  --color-text-muted: #a1a1aa;
+  --color-accent-primary: #ff5f46;
+  --color-accent-secondary: #ff8a75;
+  --color-bg-primary: #1b2026;
+  --color-bg-secondary: #141a1f;
+  --color-bg-tertiary: #1f272e;
+  --color-border: #2e3a42;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  font-family: "DM Sans", "Inter", system-ui, sans-serif;
+  background: var(--color-bg-primary);
+  color: var(--color-text-primary);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 4px;
+}
+
+/* Prose overrides for chat markdown */
+.chat-prose h1,
+.chat-prose h2,
+.chat-prose h3 {
+  color: var(--color-text-heading);
+  font-weight: 600;
+  margin-top: 1em;
+  margin-bottom: 0.5em;
+}
+.chat-prose h1 { font-size: 1.25rem; }
+.chat-prose h2 { font-size: 1.125rem; }
+.chat-prose h3 { font-size: 1rem; }
+
+.chat-prose p {
+  margin-bottom: 0.75em;
+}
+.chat-prose p:last-child {
+  margin-bottom: 0;
+}
+
+.chat-prose ul,
+.chat-prose ol {
+  margin: 0.5em 0;
+  padding-left: 1.5em;
+}
+.chat-prose li {
+  margin-bottom: 0.25em;
+}
+
+.chat-prose pre {
+  background: var(--color-bg-tertiary);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+  overflow-x: auto;
+  margin: 0.75em 0;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.chat-prose code {
+  font-family: "JetBrains Mono", "Fira Code", monospace;
+  font-size: 0.9em;
+}
+.chat-prose :not(pre) > code {
+  background: var(--color-bg-tertiary);
+  border: 1px solid color-mix(in srgb, var(--color-border) 30%, transparent);
+  border-radius: 4px;
+  padding: 0.1em 0.35em;
+}
+
+.chat-prose a {
+  color: var(--color-accent-primary);
+  text-decoration: underline;
+}
+
+.chat-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.75em 0;
+  font-size: 13px;
+}
+.chat-prose th,
+.chat-prose td {
+  border: 1px solid var(--color-border);
+  padding: 0.4em 0.75em;
+  text-align: left;
+}
+.chat-prose th {
+  background: var(--color-bg-secondary);
+  font-weight: 600;
+}
+
+.chat-prose blockquote {
+  border-left: 3px solid var(--color-accent-primary);
+  padding-left: 1em;
+  color: var(--color-text-muted);
+  margin: 0.75em 0;
+}
+
+/* Settings panel slide-in */
+@keyframes slide-in {
+  from { transform: translateX(100%); }
+  to   { transform: translateX(0); }
+}
+.animate-slide-in {
+  animation: slide-in 0.2s ease-out;
+}
+
+/* Range slider */
+input[type="range"].accent-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: var(--color-bg-tertiary);
+  border-radius: 9999px;
+  height: 6px;
+}
+input[type="range"].accent-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--color-accent-primary);
+  cursor: pointer;
+  border: 2px solid var(--color-bg-primary);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.15);
+}
+input[type="range"].accent-slider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--color-accent-primary);
+  cursor: pointer;
+  border: 2px solid var(--color-bg-primary);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.15);
+}
