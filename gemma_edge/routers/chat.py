@@ -437,7 +437,10 @@ async def resume_stream(stream_id: str, request: Request):
     if cached is None:
         raise HTTPException(status_code=404, detail="Stream not found or expired")
 
-    cursor = int(request.headers.get("X-Stream-Cursor", "0"))
+    try:
+        cursor = max(0, int(request.headers.get("X-Stream-Cursor", "0")))
+    except ValueError:
+        cursor = 0
     logger.info(
         "RESUME [%s]: cursor=%d cached=%d done=%s",
         stream_id, cursor, len(cached.chunks), cached.done,

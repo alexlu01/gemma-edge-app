@@ -66,7 +66,11 @@ if FRONTEND_DIR.exists():
 
     @app.get("/{full_path:path}")
     async def serve_frontend(full_path: str):
-        candidate = FRONTEND_DIR / full_path
-        if candidate.is_file():
+        # Resolve within the build dir and reject anything that escapes it, so a
+        # crafted path (e.g. ../../../etc/passwd, or an encoded %2e%2e traversal)
+        # can't be used to read arbitrary files off the app container.
+        base = FRONTEND_DIR.resolve()
+        candidate = (base / full_path).resolve()
+        if candidate.is_file() and candidate.is_relative_to(base):
             return FileResponse(str(candidate))
-        return FileResponse(str(FRONTEND_DIR / "index.html"))
+        return FileResponse(str(base / "index.html"))
